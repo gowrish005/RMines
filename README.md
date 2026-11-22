@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RMines Services: corporate website
 
-## Getting Started
+Single-page corporate site for **RMines Services Private Limited**, a talent acquisition, executive search and HR consulting firm in Bangalore.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Turbopack, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Motion for React · Lucide.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+npm run lint
+npx tsc --noEmit
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Before launch, read **[CLIENT-CONFIRMATION.md](CLIENT-CONFIRMATION.md)**. It lists the figures, assets and contact details that still need the client's sign-off.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  layout.tsx            fonts (Manrope + Inter), metadata, JSON-LD, skip link
+  page.tsx              section composition
+  globals.css           design tokens (@theme), type scale, utilities
+  sitemap.ts, robots.ts, icon.png, apple-icon.png, opengraph-image.jpg
+components/
+  layout/               Navbar, MobileMenu, Footer, Logo, FloatingWhatsApp, Providers
+  sections/             Hero, TrustIndicators, About, Services, Industries, WhyRMines,
+                        Approach, Leadership, CoreValues, GlobalPresence, Careers, Contact
+  ui/                   Button, SectionHeading, Reveal, ImageReveal, AnimatedCounter,
+                        FormField, FormStatus, icons
+lib/
+  data/                 company.ts (contact, stats, leadership, presence…), services.ts,
+                        industries.ts, values.ts, navigation.ts  ← edit content here
+  forms.ts              submission + validation helpers
+public/images/          brand/ hero/ about/ services/ industries/ leadership/ team/
+```
 
-## Learn More
+All copy and figures live in `lib/data/`. Components hold no business content.
 
-To learn more about Next.js, take a look at the following resources:
+### Statistics
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/data/company.ts → stats`: each stat has a `publish` flag. The client count is held back (`publish: false`) because the profile contradicts itself. Set it to `true` once the figure is confirmed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design system
 
-## Deploy on Vercel
+- **Colours** (Tailwind tokens): `green #159447`, `green-deep #087A3A`, `navy #102A46`, `navy-deep #091C33`, `offwhite #F7F9F7`, `mint #EAF5ED`, `gold #C9A45C`, plus `ink`, `muted`, `subtle` and `line` neutrals.
+- **Type:** Manrope for display (weights 400–600, tight tracking), Inter for body. Fluid scale classes: `.display-xl`, `.display-lg`, `.display-md`.
+- **Layout helpers:** `.container-x` (max 82rem, 20/32/48px gutters), `.section-y`, `.eyebrow`, `.input-field`.
+- **Motion:** the hero uses CSS keyframes only, so it renders fully before JavaScript loads. Every other section uses Motion `whileInView` reveals that play once. There is no scroll-jacking. `MotionConfig reducedMotion="user"` and a `prefers-reduced-motion` CSS block turn animation off for users who ask.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Form integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both forms post `multipart/form-data` to endpoints set through environment variables:
+
+```bash
+# .env.local
+NEXT_PUBLIC_ENQUIRY_ENDPOINT=https://formspree.io/f/xxxxxxx   # business enquiries
+NEXT_PUBLIC_CAREERS_ENDPOINT=https://formspree.io/f/yyyyyyy   # resumes (file upload)
+```
+
+Any service that accepts multipart POST and returns 2xx will work: Formspree, Basin, Web3Forms (paid plan for attachments), or a custom route handler that emails or stores the data.
+
+**With no endpoint set**, the UI never shows a success message. It tells the visitor their details were not sent and offers phone and WhatsApp, with the enquiry text pre-filled into the WhatsApp message.
+
+Fields sent:
+
+- Enquiry: `name, company, email, phone, service, message, _subject, form`
+- Careers: `name, email, phone, experience, role, message, resume (PDF/DOC/DOCX ≤ 5 MB), _subject, form`
+
+Both forms include a hidden honeypot field named `website`. If you build a custom backend, also add server-side validation, file-type sniffing, virus scanning and rate limiting, and store resumes privately.
+
+## Images
+
+Local JPGs served through `next/image` (AVIF/WebP, qualities `[75, 85]`). Leadership, team and logo images come from the client's company profile. All other photos are Unsplash placeholders. Replace any file at the same path to swap it.
+
+`public/images/brand/world-dots.svg` is a generated dot-matrix map covering lon −25…165 and lat −40…72. `GlobalPresence.tsx` uses the same bounds to place its markers.

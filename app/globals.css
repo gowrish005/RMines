@@ -1,26 +1,261 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   RMines design tokens
+   Green = brand recognition · Navy = authority · Gold = subtle accent
+   White / off-white dominate the canvas.
+------------------------------------------------------------------- */
+@theme {
+  --color-green: #159447;
+  --color-green-deep: #087a3a;
+  --color-green-bright: #1fb257;
+  --color-navy: #102a46;
+  --color-navy-deep: #091c33;
+  --color-navy-soft: #1c3a5c;
+  --color-offwhite: #f7f9f7;
+  --color-mint: #eaf5ed;
+  --color-gold: #c9a45c;
+  --color-gold-soft: #e9dcc0;
+  --color-ink: #0d1f33;
+  --color-muted: #566577;
+  --color-subtle: #8593a3;
+  --color-line: #dfe5e1;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-card: 1.25rem;
+  --radius-media: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(9 28 51 / 0.04), 0 8px 24px -12px rgb(9 28 51 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(9 28 51 / 0.04), 0 24px 48px -20px rgb(9 28 51 / 0.28);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-fade: fade 1.2s var(--ease-out-expo) both;
+  --animate-reveal: reveal 1.4s var(--ease-out-expo) both;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(100% 0 0 0 round var(--radius-media));
+      transform: scale(1.06);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-media));
+      transform: none;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-3%, 2%, 0) scale(1.08);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-offwhite);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-green);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-x {
+      padding-inline: 3rem;
+    }
+  }
+
+  .section-y {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 7rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .section-y {
+      padding-block: 8.5rem;
+    }
+  }
+
+  /* Eyebrow label used above section headings */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .display-xl {
+    font-size: clamp(2.25rem, 1.35rem + 4.2vw, 5.4rem);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .display-lg {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .display-md {
+    font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.5rem);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  /* Hairline grid texture for light sections */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(16 42 70 / 0.05) 1px, transparent 1px);
+    background-size: calc(100% / 6) 100%;
+  }
+
+  .input-field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: white;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .input-field::placeholder {
+    color: var(--color-subtle);
+  }
+  .input-field:hover {
+    border-color: #c4cec8;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 4px rgb(21 148 71 / 0.12);
+  }
+  .input-field[aria-invalid="true"] {
+    border-color: #c2412d;
+    box-shadow: 0 0 0 4px rgb(194 65 45 / 0.08);
+  }
+}
+
+/* ---- Preloader gating ----------------------------------------------
+   An inline script in <body> sets html[data-preload="active"] before first
+   paint on a visitor's first load (never when reduced motion is preferred
+   or once seen this session). The hero's entrance animations stay paused
+   until the preloader begins exiting, so the reveal is seen, not missed. */
+html[data-preload] {
+  overflow: hidden;
+}
+html[data-preload="active"] #top * {
+  animation-play-state: paused !important;
+}
+.rm-preloader {
+  display: none;
+}
+html[data-preload] .rm-preloader {
+  display: flex;
+  /* Failsafe: if JS never takes over, hide after 8s without scripting */
+  animation: rm-failsafe 0.01s 8s forwards;
+}
+@keyframes rm-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Respect reduced motion everywhere, including CSS keyframe animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
