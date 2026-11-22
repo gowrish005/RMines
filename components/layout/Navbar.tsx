@@ -15,7 +15,12 @@ export function Navbar() {
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Transparent while the hero is behind the bar; solid once it scrolls past.
+    const onScroll = () => {
+      const hero = document.getElementById("top");
+      const edge = hero ? hero.offsetHeight - 96 : 24;
+      setScrolled(window.scrollY > Math.max(24, edge));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -41,16 +46,16 @@ export function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50">
         <div
           className={cn(
-            "rounded-b-[1.75rem] bg-white/90 backdrop-blur-md transition-[box-shadow,background-color] duration-500 md:rounded-b-[2.5rem]",
-            scrolled
-              ? "bg-white/95 shadow-[0_12px_32px_-18px_rgb(9_28_51/0.35)]"
-              : "shadow-[0_8px_28px_-20px_rgb(9_28_51/0.25)]",
+            "transition-[box-shadow,background-color,backdrop-filter,border-radius] duration-500",
+            scrolled || open
+              ? "rounded-b-[1.75rem] bg-white/95 shadow-[0_12px_32px_-18px_rgb(9_28_51/0.35)] backdrop-blur-md md:rounded-b-[2.5rem]"
+              : "rounded-b-[1.75rem] bg-white/0 md:rounded-b-[2.5rem]",
           )}
         >
           <div
             className={cn(
               "container-x flex items-center justify-between gap-4 transition-[height] duration-500 xl:grid xl:grid-cols-[1fr_auto_1fr]",
-              scrolled ? "h-[4.25rem] lg:h-[4.75rem]" : "h-[4.5rem] lg:h-[5.5rem]",
+              scrolled || open ? "h-[4.25rem] lg:h-[4.75rem]" : "h-[4.5rem] lg:h-[5.5rem]",
             )}
           >
             <Logo className={cn("transition-[height] duration-500", scrolled ? "h-10 lg:h-11" : "h-11 lg:h-14")} />
