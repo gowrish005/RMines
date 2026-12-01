@@ -19,16 +19,16 @@ export function TrustIndicators() {
               key={s.id}
               delay={i * 0.08}
               className={[
-                "relative py-10 sm:py-14 lg:py-16",
+                "relative min-w-0 py-8 sm:py-14 lg:py-16",
                 // hairline dividers that adapt to the 2- and 4-column grids
-                i % 2 === 1 ? "pl-6 sm:pl-10" : "pr-4",
+                i % 2 === 1 ? "pl-4 sm:pl-10" : "pr-3 sm:pr-4",
                 i % 2 === 1 ? "border-l border-white/10" : "",
                 i >= 2 ? "border-t border-white/10 lg:border-t-0" : "",
                 "lg:px-10 lg:first:pl-0",
                 i === 2 ? "lg:border-l lg:border-white/10" : "",
               ].join(" ")}
             >
-              <p className="font-display text-[2.1rem] leading-none font-light tracking-[-0.03em] sm:text-5xl xl:text-[3.5rem]">
+              <p className="font-display text-[1.75rem] leading-none min-[380px]:text-[2.1rem] font-light tracking-[-0.03em] sm:text-5xl xl:text-[3.5rem]">
                 <AnimatedCounter
                   value={s.value}
                   prefix={s.prefix}

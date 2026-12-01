@@ -7,7 +7,7 @@ type Variant = "primary" | "forest" | "glass" | "navy" | "outline" | "outline-li
 type Size = "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full font-semibold tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "group/btn relative inline-flex items-center justify-center gap-2.5 max-w-full overflow-hidden rounded-full text-center leading-tight sm:whitespace-nowrap font-semibold tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -23,8 +23,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-[0.9rem]",
-  lg: "h-13 px-7 text-[0.95rem]",
+  md: "min-h-11 px-5 py-2 text-[0.9rem]",
+  lg: "min-h-13 px-6 py-2.5 text-[0.95rem] sm:px-7",
 };
 
 type CommonProps = {

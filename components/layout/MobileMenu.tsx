@@ -7,6 +7,7 @@ import { mainNav, primaryCta } from "@/lib/data/navigation";
 import { company, telLink, whatsappLink } from "@/lib/data/company";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
+import { handleAnchorClick } from "@/lib/scroll";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -47,7 +48,7 @@ export function MobileMenu({ onClose, active }: { onClose: () => void; active: s
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"
-      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-navy-deep pt-[4.5rem] text-white lg:hidden"
+      className="fixed inset-0 z-40 flex flex-col overflow-x-hidden overflow-y-auto overscroll-contain bg-navy-deep pt-[4.5rem] text-white lg:hidden"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -69,7 +70,7 @@ export function MobileMenu({ onClose, active }: { onClose: () => void; active: s
             >
               <a
                 href={item.href}
-                onClick={onClose}
+                onClick={handleAnchorClick(item.href, onClose)}
                 className={cn(
                   "group flex items-baseline gap-4 py-3.5 font-display text-[1.75rem] font-medium tracking-tight transition-colors sm:text-4xl",
                   active === item.href ? "text-white" : "text-white/75 hover:text-white",
@@ -97,8 +98,8 @@ export function MobileMenu({ onClose, active }: { onClose: () => void; active: s
       >
         <a
           href={primaryCta.href}
-          onClick={onClose}
-          className="flex h-13 items-center justify-center gap-2 rounded-full bg-green font-semibold text-white"
+          onClick={handleAnchorClick(primaryCta.href, onClose)}
+          className="flex min-h-13 items-center justify-center gap-2 rounded-full bg-green px-5 py-2 text-center text-[0.95rem] leading-tight font-semibold text-white"
         >
           {primaryCta.label}
           <ArrowRight className="size-4" aria-hidden />

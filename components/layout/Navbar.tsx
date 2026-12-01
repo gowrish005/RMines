@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll } from "motion/react";
 import { mainNav, primaryCta } from "@/lib/data/navigation";
 import { cn } from "@/lib/utils";
+import { handleAnchorClick } from "@/lib/scroll";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -68,6 +69,7 @@ export function Navbar() {
                     <li key={item.href}>
                       <a
                         href={item.href}
+                        onClick={handleAnchorClick(item.href)}
                         aria-current={isActive ? "true" : undefined}
                         className={cn(
                           "group relative block px-2.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-3.5",
@@ -90,7 +92,7 @@ export function Navbar() {
 
             <div className="flex items-center justify-end gap-3">
               <div className="hidden md:block">
-                <ButtonLink href={primaryCta.href} variant="forest">
+                <ButtonLink href={primaryCta.href} variant="forest" onClick={handleAnchorClick(primaryCta.href)}>
                   {primaryCta.label}
                 </ButtonLink>
               </div>

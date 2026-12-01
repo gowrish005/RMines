@@ -9,14 +9,13 @@ const MIN_MS = 1400;
 /** Hard ceiling: never hold the visitor longer than this, ready or not. */
 const MAX_MS = 4500;
 const EXIT_S = 0.8;
-const SESSION_KEY = "rmines:preloader-seen";
 
 /**
  * Inline script (rendered in <body> by the root layout, before any content).
  * Marks the document so the loader is visible from the very first paint on a
- * visitor's first load, and never on reduced-motion or repeat visits.
+ * load and reload, and never when reduced motion is preferred.
  */
-export const preloaderGateScript = `try{var d=document.documentElement;if(!sessionStorage.getItem("${SESSION_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-preload","active")}}catch(e){}`;
+export const preloaderGateScript = `try{var d=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-preload","active")}}catch(e){}`;
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -67,11 +66,6 @@ export function RMinesPreloader() {
     if (phase !== "gone") return;
     const root = document.documentElement;
     root.removeAttribute("data-preload");
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* storage unavailable: loader simply shows again next load */
-    }
   }, [phase]);
 
   if (phase === "gone") return null;
