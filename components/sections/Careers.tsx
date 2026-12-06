@@ -15,7 +15,8 @@ import {
 import { FormField, describedBy } from "@/components/ui/FormField";
 import { FormStatus, type FormState } from "@/components/ui/FormStatus";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { SheetStrip, SheetTitle } from "@/components/ui/SheetStrip";
+import { intros } from "@/lib/data/story";
 import { industries } from "@/lib/data/industries";
 import { cn } from "@/lib/utils";
 
@@ -101,24 +102,24 @@ export function Careers() {
 
   return (
     <section id="careers" aria-labelledby="careers-title" className="section-y relative bg-white">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div className="container-x">
+        <SheetStrip id="careers" />
+      </div>
+      <div className="container-x mt-10 grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <Reveal>
-            <p className="eyebrow text-green-deep">Careers</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h2 id="careers-title" className="display-lg mt-5 text-navy-deep">
-              Your next opportunity <span className="text-green">starts here.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.14}>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
-              We believe in connecting exceptional people with opportunities that help them grow, contribute, and
-              build meaningful careers.
-            </p>
-          </Reveal>
+          <SheetTitle id="careers-title" lines={intros.careers.title} />
+          <p className="mt-6 text-lg leading-relaxed text-muted">{intros.careers.body}</p>
 
-          <Reveal delay={0.18} className="relative mt-10 aspect-[16/11] overflow-hidden rounded-[var(--radius-media)] bg-mint">
+          <ul className="mt-10 border-t border-navy/25">
+            {intros.careers.points.map((t) => (
+              <li key={t} className="flex gap-4 border-b border-navy/15 py-4 text-navy-deep">
+                <Check className="mt-1 size-4 shrink-0 text-green-deep" aria-hidden />
+                <span className="leading-relaxed">{t}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="relative mt-10 aspect-[16/10] overflow-hidden border border-navy/25 bg-mint">
             <Image
               src="/images/team/careers-collaboration.jpg"
               alt="Two professionals collaborating at a computer"
@@ -126,29 +127,13 @@ export function Careers() {
               sizes="(min-width: 1024px) 38vw, 92vw"
               className="object-cover"
             />
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <ul className="mt-10 space-y-4">
-              {[
-                "Share your profile once — our specialists match it to relevant mandates.",
-                "Opportunities across construction, real estate, infrastructure, interiors, PMC and manufacturing.",
-                "Roles in India and in our international markets.",
-              ].map((t) => (
-                <li key={t} className="flex gap-3 text-navy">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-mint text-green-deep">
-                    <Check className="size-3" aria-hidden />
-                  </span>
-                  <span className="leading-relaxed">{t}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-[2rem] border border-line bg-offwhite p-6 sm:p-10">
-            <h3 className="font-display text-2xl font-medium text-navy-deep">Submit your resume</h3>
+          <div className="border border-navy/25 bg-offwhite p-6 outline-1 outline-offset-[6px] outline-navy/15 sm:p-10">
+            <p className="annot text-gold-deep">Application</p>
+            <h3 className="mt-2 font-display text-2xl font-medium text-navy-deep">Submit your resume</h3>
             <p className="mt-2 text-sm text-muted">
               We don&apos;t list live openings here — tell us what you&apos;re looking for and we&apos;ll reach out when a
               relevant role comes up.
@@ -201,8 +186,8 @@ export function Careers() {
                   Resume<span className="ml-0.5 text-green" aria-hidden>*</span>
                 </p>
                 {file && !errors.resume ? (
-                  <div className="flex items-center gap-4 rounded-xl border border-green/30 bg-white p-4">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-mint text-green-deep">
+                  <div className="flex items-center gap-4 rounded-[2px] border border-green/30 bg-white p-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-[2px] bg-mint text-green-deep">
                       <FileText className="size-5" aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -228,7 +213,7 @@ export function Careers() {
                     onDragLeave={() => setDragging(false)}
                     onDrop={onDrop}
                     className={cn(
-                      "flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed bg-white px-6 py-8 text-center transition-colors focus-within:border-green focus-within:ring-4 focus-within:ring-green/10",
+                      "flex cursor-pointer flex-col items-center justify-center rounded-[2px] border border-dashed bg-white px-6 py-8 text-center transition-colors focus-within:border-green focus-within:ring-4 focus-within:ring-green/10",
                       dragging ? "border-green bg-mint" : errors.resume ? "border-[#c2412d]" : "border-navy/20 hover:border-green",
                     )}
                   >

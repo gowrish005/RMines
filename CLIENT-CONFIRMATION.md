@@ -43,6 +43,42 @@ Please also confirm **3,000+ candidates placed** and **1,15,000+ in-house databa
 - **Core value statements** are the profile's own wording, lightly copy-edited (e.g. "committment" → "commitments").
 - **Vision statement** (it mentions Sanatan Dharma) is stored in config but **not displayed**. Only the mission is shown. Tell us if you want the vision on the site.
 
-## 6. Forms (backend needed)
+## 6. The storytelling site ("drawing set")
+
+The whole site is now one drawing set of twelve sheets (cover, site plan, section, details, key plan and so on), drawn in the visual language of the construction and infrastructure work RMines recruits for. Narrative copy lives in `lib/data/story.ts` and the sheet list in `lib/data/navigation.ts`. Everything uses confirmed facts and copy already approved for the site. Please confirm:
+
+- **Approach vs "Attract, Engage, Develop & Inspire" (conflict).** The site's published four-stage approach is **Understand, Identify, Evaluate, Connect**, each with its own description. "Attract, Engage, Develop & Inspire" appears only in the Core Values introduction, as the aim of the values. S-06 shows the published four stages. Tell us if the approach should be Attract/Engage/Develop/Inspire instead, and send a description for each stage. We have not written any.
+- **City name.** The whole site now uses one setting, `company.city` ("Bangalore", as in the profile). The earlier Roots section said "Bengaluru". Change that one value to switch everywhere.
+- **Cover (S-01).** The cover keeps the approved headline and introduction, and adds two short routes: "For employers", which lists the six services, and "For candidates", which uses the existing careers line. The figures row shows the published stats.
+- **Title block (S-02).** Lists the legal name, 2016, Bangalore, both founders with their roles, "Scale: NTS" (not to scale) and the tagline.
+- **Contour plan.** The contours are generated, illustrative line art, labelled "Illustrative contours · not to scale". They are not a survey. Only the coordinates (12.97° N, 77.59° E) are real.
+- **Team photos.** S-01 shows `rmines-team-1.jpg` inside the logo's lens. S-08 shows `rmines-team-2.jpg` and `rmines-team-3.jpg`. No date or event is claimed.
+- **Four principles (S-03).** Integrity, Excellence, Purpose and Seva are taken from the vision's wording. Confirm these are the principles you want named.
+- **Principle → practice pairings.** Each layer is paired with an existing core value, approach step or mission line (e.g. Seva → "We listen. We care deeply."). The lines are yours; the pairings are ours. Please review.
+- **Service schematics (S-04).** Each service has a small line diagram drawn only from its own published highlights (e.g. short, medium and long-term for Contract Staffing). They add no new claims.
+- **Why RMines as clauses (S-07).** The seven points are numbered 7.1 to 7.7 as a specification. The wording is unchanged.
+- **Vision statement.** S-09 can show the full vision (which names Sanatan Dharma). It is **off** until you approve it: `foundations.vision.publish`.
+- **Sanskrit gloss.** S-09 can add "Avatāra is often translated as 'descent'." (ava- "down" + tṛ "to cross"; cited on Wikipedia "Avatar" to Sheth 2002, p. 98). It is **off** until you approve it: `foundations.gloss.publish`.
+- **Core values as the Dashavatara (S-09).** The section is presented in a temple-maroon palette. Each value has a yantra-style medallion: a square enclosure with four gates, a lotus ring, and the avatar's traditional emblem at the centre:
+  - Matsya: the fish
+  - Kurma: the tortoise
+  - Varaha: the earth raised on the tusk
+  - Narasimha: the pillar
+  - Vamana: the three strides
+  - Parashurama: the axe
+  - Rama: the bow
+  - Krishna: the flute
+  - Buddha: the Bodhi leaf
+  - Kalki: the sword
+
+  There are no figures of deities. The selected value shows the avatar's name in Devanagari and in IAST transliteration (e.g. वराह, Varāha), a Devanagari numeral, and a one-line emblem caption.
+  - **Spellings and emblems to confirm:** these use standard forms. Narasimha is given as नरसिंह / Narasiṃha, matching the site's "Narasimha"; the alternative form is नृसिंह / Nṛsiṃha. Please have someone you trust check them before launch. The data is in `lib/data/dashavatara.ts`.
+- **Hatching.** The drafting hatches (bedding, cross, diagonal, stipple) are a drawing convention and carry no stated meaning.
+- **Kannada and Sanskrit script.** None is shown. Proposed for later, once a native speaker verifies spelling and usage: ಬೆಂಗಳೂರು (Bengaluru), सेवा (sevā, "service").
+- **Karnataka cultural elements.** None are claimed. If RMines identifies with particular traditions, festivals or art forms, tell us and we can add them.
+- **Artwork.** All drawings are original placeholder line art in a survey-drawing style. They are not commissioned work and not a traditional art form, and can be replaced by commissioned illustration in the same system.
+- **Unused photography.** The redesign no longer uses `public/hero.png`, the service photos, `about-architecture.jpg`, `why-architecture.jpg`, `contact-towers.jpg` or the `hero-*.jpg` files. They are left in place. Delete them or supply replacements as you prefer.
+
+## 7. Forms (backend needed)
 
 No backend exists yet. Until you configure an endpoint, both forms validate input, then tell the visitor that **nothing was sent** and offer call and WhatsApp instead. See README → *Form integration*.

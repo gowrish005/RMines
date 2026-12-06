@@ -30,10 +30,9 @@ export function FloatingWhatsApp() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
-          className="group fixed right-4 bottom-4 z-40 flex h-14 items-center gap-2 rounded-full bg-green pr-4 pl-4 text-white shadow-[0_18px_40px_-14px_rgb(8_122_58/0.8)] transition-colors hover:bg-green-deep sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-green text-white shadow-[0_18px_40px_-14px_rgb(8_122_58/0.8)] transition-[background-color,transform] duration-200 hover:scale-105 hover:bg-green-deep sm:right-6 sm:bottom-6"
         >
           <WhatsAppIcon className="size-6" />
-          <span className="hidden text-sm font-semibold sm:inline">Chat with us</span>
         </motion.a>
       )}
     </AnimatePresence>

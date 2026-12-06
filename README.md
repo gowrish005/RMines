@@ -19,18 +19,21 @@ npx tsc --noEmit
 ```
 app/
   layout.tsx            fonts (Manrope + Inter), metadata, JSON-LD, skip link
-  page.tsx              section composition
-  globals.css           design tokens (@theme), type scale, utilities
+  page.tsx              the twelve sheets of the "drawing set", in story order
+  globals.css           design tokens (@theme), type scale, drafting utilities (annot, ruler, hatch-*)
   sitemap.ts, robots.ts, icon.png, apple-icon.png, opengraph-image.jpg
 components/
-  layout/               Navbar, MobileMenu, Footer, Logo, FloatingWhatsApp, Providers
-  sections/             Hero, TrustIndicators, About, Services, Industries, WhyRMines,
-                        Approach, Leadership, CoreValues, GlobalPresence, Careers, Contact
-  ui/                   Button, SectionHeading, Reveal, ImageReveal, AnimatedCounter,
-                        FormField, FormStatus, icons
+  layout/               Navbar (current sheet + progress), SheetIndex, Footer, Logo,
+                        FloatingWhatsApp, Providers
+  sections/             Hero (S-01), story/OriginSheet (S-02), story/PrinciplesSheet (S-03),
+                        Services + services/Schematics (S-04), Industries, Approach,
+                        WhyRMines, Leadership, CoreValues, GlobalPresence, Careers, Contact
+  ui/                   Button, SheetStrip (sheet header), AnimatedCounter, FormField,
+                        FormStatus, icons
 lib/
   data/                 company.ts (contact, stats, leadership, presence…), services.ts,
-                        industries.ts, values.ts, navigation.ts  ← edit content here
+                        industries.ts, values.ts, story.ts (narrative copy),
+                        navigation.ts (the sheet list)  ← edit content here
   forms.ts              submission + validation helpers
 public/images/          brand/ hero/ about/ services/ industries/ leadership/ team/
 ```

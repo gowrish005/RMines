@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   RMines design tokens
-   Green = brand recognition · Navy = authority · Gold = subtle accent
-   White / off-white dominate the canvas.
+   RMines design tokens: "the drawing set".
+   Off-white is the paper, navy the linework, gold the annotation,
+   green the action (and the benchmark that marks where RMines stands).
 ------------------------------------------------------------------- */
 @theme {
+  /* Gold for small text on paper; plain gold fails contrast there */
+  --color-gold-deep: #8a6a2c;
   --color-green: #159447;
   --color-green-deep: #087a3a;
   --color-green-bright: #1fb257;
@@ -24,8 +26,8 @@
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
-  --radius-media: 1.5rem;
+  --radius-card: 2px;
+  --radius-media: 2px;
 
   --shadow-soft: 0 1px 2px rgb(9 28 51 / 0.04), 0 8px 24px -12px rgb(9 28 51 / 0.12);
   --shadow-lift: 0 2px 4px rgb(9 28 51 / 0.04), 0 24px 48px -20px rgb(9 28 51 / 0.28);
@@ -36,6 +38,16 @@
   --animate-fade: fade 1.2s var(--ease-out-expo) both;
   --animate-reveal: reveal 1.4s var(--ease-out-expo) both;
   --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-lens: lens 1.6s var(--ease-out-expo) both;
+
+  @keyframes lens {
+    from {
+      clip-path: circle(0% at 50% 50%);
+    }
+    to {
+      clip-path: circle(50% at 50% 50%);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -191,9 +203,50 @@
     background-size: calc(100% / 6) 100%;
   }
 
+  /* Drawing annotation: the small spaced capitals used for every label on the sheets */
+  .annot {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Scale-bar ticks along a sheet edge. Colour = currentColor. */
+  .ruler {
+    background-image:
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px),
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 60px);
+    background-size: 100% 5px, 100% 10px;
+    background-repeat: no-repeat;
+    background-position: left bottom, left bottom;
+  }
+
+  /* Drafting hatch conventions. Line colour = currentColor. */
+  .hatch-bedding {
+    background-image: repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 9px);
+  }
+  .hatch-cross {
+    background-image:
+      repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 12px),
+      repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 12px);
+  }
+  .hatch-diagonal {
+    background-image: repeating-linear-gradient(60deg, currentColor 0 1px, transparent 1px 8px);
+  }
+  .hatch-stipple {
+    background:
+      radial-gradient(currentColor 0.9px, transparent 1.3px) 0 0 / 9px 9px,
+      radial-gradient(currentColor 0.9px, transparent 1.3px) 4.5px 4.5px / 9px 9px;
+  }
+  .hatch-rock {
+    background-image:
+      repeating-linear-gradient(30deg, currentColor 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(-60deg, currentColor 0 1px, transparent 1px 34px);
+  }
+
   .input-field {
     width: 100%;
-    border-radius: 0.75rem;
+    border-radius: 2px;
     border: 1px solid var(--color-line);
     background: white;
     padding: 0.8rem 1rem;

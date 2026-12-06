@@ -1,15 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, Globe, Clock } from "lucide-react";
 import { company, telLink, whatsappLink } from "@/lib/data/company";
+import { intros } from "@/lib/data/story";
+import { SheetStrip, SheetTitle } from "@/components/ui/SheetStrip";
 import { services } from "@/lib/data/services";
 import { ENQUIRY_ENDPOINT, EMAIL_RE, isValidPhone, submitForm } from "@/lib/forms";
 import { FormField, describedBy } from "@/components/ui/FormField";
 import { FormStatus, type FormState } from "@/components/ui/FormStatus";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 type Errors = Partial<Record<"name" | "company" | "email" | "phone" | "service" | "message", string>>;
@@ -68,89 +67,66 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-y relative bg-offwhite">
       <div className="container-x">
-        <div className="overflow-hidden rounded-[2rem] bg-white shadow-lift lg:grid lg:grid-cols-12">
-          {/* Info panel */}
-          <div className="relative isolate overflow-hidden bg-navy-deep p-8 text-white sm:p-12 lg:col-span-5">
-            <Image
-              src="/images/about/contact-towers.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="-z-10 object-cover opacity-20"
-            />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-deep via-navy-deep/90 to-green-deep/60" />
-            <Reveal>
-              <p className="eyebrow text-gold">Contact</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h2 id="contact-title" className="display-md mt-5 text-white">
-                Let&apos;s build the talent behind your next success.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.14}>
-              <p className="mt-6 leading-relaxed text-white/70">
-                Whether you need one specialist or an entire team, RMines brings the expertise and commitment to help
-                your organization move forward.
-              </p>
-            </Reveal>
+        <SheetStrip id="contact" />
+        <SheetTitle id="contact-title" lines={intros.contact.title} className="mt-10 max-w-3xl" />
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{intros.contact.body}</p>
 
-            <ul className="mt-10 space-y-5">
-              <li className="flex items-start gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <MapPin className="size-4" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-xs tracking-[0.14em] text-white/50 uppercase">Location</span>
-                  {company.headquarters}
-                </span>
-              </li>
-              <li>
-                <a href={telLink} className="group flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-green">
-                    <Phone className="size-4" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-xs tracking-[0.14em] text-white/50 uppercase">Call us</span>
-                    <span className="underline-offset-4 group-hover:underline">{company.phone.display}</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href={company.siteUrl} className="group flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-green">
-                    <Globe className="size-4" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-xs tracking-[0.14em] text-white/50 uppercase">Website</span>
-                    <span className="underline-offset-4 group-hover:underline">{company.websiteLabel}</span>
-                  </span>
-                </a>
-              </li>
+        <div className="mt-12 border border-navy/25 bg-white outline-1 outline-offset-[6px] outline-navy/15 lg:grid lg:grid-cols-12">
+          {/* Direct routes */}
+          <div className="relative bg-navy-deep p-8 text-white sm:p-10 lg:col-span-5">
+            <div aria-hidden className="hatch-rock pointer-events-none absolute inset-0 text-white/5" />
+            <p className="annot relative text-gold">Direct</p>
+            <dl className="relative mt-5 border-t border-white/15">
+              <div className="border-b border-white/15 py-4">
+                <dt className="annot text-white/50">Location</dt>
+                <dd className="mt-1">{company.headquarters}</dd>
+              </div>
+              <div className="border-b border-white/15 py-4">
+                <dt className="annot text-white/50">Call us</dt>
+                <dd className="mt-1">
+                  <a href={telLink} className="font-display text-xl underline decoration-gold underline-offset-[5px] hover:decoration-white">
+                    {company.phone.display}
+                  </a>
+                </dd>
+              </div>
+              <div className="border-b border-white/15 py-4">
+                <dt className="annot text-white/50">Website</dt>
+                <dd className="mt-1">
+                  <a href={company.siteUrl} className="underline decoration-white/30 underline-offset-[5px] hover:decoration-white">
+                    {company.websiteLabel}
+                  </a>
+                </dd>
+              </div>
               {company.responseCommitment.enabled && (
-                <li className="flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
-                    <Clock className="size-4" aria-hidden />
-                  </span>
-                  <span className="text-white/80">{company.responseCommitment.text}</span>
-                </li>
+                <div className="border-b border-white/15 py-4">
+                  <dt className="annot text-white/50">Response</dt>
+                  <dd className="mt-1 text-white/80">{company.responseCommitment.text}</dd>
+                </div>
               )}
-            </ul>
+            </dl>
 
             {company.whatsapp.enabled && (
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-10 flex h-13 items-center justify-center gap-2.5 rounded-full bg-green px-6 font-semibold text-white transition-colors hover:bg-green-bright sm:inline-flex"
+                className="relative mt-8 flex h-12 items-center justify-center gap-2.5 rounded-[2px] bg-green-deep px-6 font-semibold text-white transition-colors hover:bg-green sm:inline-flex"
               >
                 <WhatsAppIcon className="size-5" /> Chat on WhatsApp
               </a>
             )}
+            <a
+              href="#careers"
+              className="relative mt-8 block text-sm text-white/70 underline decoration-white/30 underline-offset-[5px] hover:text-white"
+            >
+              Looking for a job? Submit your resume instead.
+            </a>
           </div>
 
           {/* Form */}
-          <div className="p-6 sm:p-12 lg:col-span-7">
-            <h3 className="font-display text-2xl font-medium text-navy-deep">Business enquiry</h3>
+          <div className="p-6 sm:p-10 lg:col-span-7">
+            <p className="annot text-gold-deep">Enquiry</p>
+            <h3 className="mt-2 font-display text-2xl font-medium text-navy-deep">Business enquiry</h3>
             <p className="mt-2 text-sm text-muted">Tell us about your hiring needs. Fields marked * are required.</p>
 
             <form noValidate onSubmit={onSubmit} className="relative mt-8 grid gap-5 sm:grid-cols-2" aria-describedby="contact-status">
